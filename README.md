@@ -1,12 +1,18 @@
 # Eiko | An engineering layer for agent ecosystems
 
-Eiko is an engineering layer that makes AI-built software easier to understand and maintain. It connects a project's dependencies, services, context and agents to relevant changes, isolated trials and a record of why each decision was made.
+Eiko is an organization and maintenance layer for people building software with coding agents. It turns a fast-changing collection of tools, services, skills and context into a project model that can be understood, maintained and improved. Its organizing unit is a decision about a real workflow: what changed, why it matters, what a trial showed and whether the owner approved it.
 
-[Product website](https://www.tryeiko.com) · [Portfolio walkthrough](https://lukekphillips.com/#eiko-walkthrough) · [Architecture](docs/architecture.md) · [Engineering decisions](docs/engineering.md)
+[Product website](https://www.tryeiko.com) · [Product gallery](docs/gallery.md) · [Architecture](docs/architecture.md) · [Engineering decisions](docs/engineering.md)
 
 ![Eiko ecosystem map grouping a project's build tools, services, context and agents](media/ecosystem-map.webp)
 
 *Ecosystem map from the portfolio walkthrough; the visible “Design data” label identifies the demonstration state.*
+
+[View all screenshots and demos →](docs/gallery.md)
+
+## Why the system exists
+
+A new model or package release is useful only in the context of a project that can benefit from it. Eiko connects discovery to the operations a project actually performs, then carries that context through a bounded trial and a retained decision. Existing coding harnesses do the implementation work; shared briefings and memory keep their understanding consistent.
 
 ## System overview
 

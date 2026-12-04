@@ -69,3 +69,13 @@ flowchart LR
   A --> D[Decision memory and receipt]
   D --> S
 ```
+
+## A maintenance cycle, not an isolated recommendation
+
+The project model links a release to an operation and a source revision. That relationship is more useful than a generic list of trending tools: a candidate can explain which workflow it affects and which constraint it must preserve. Agent setup imports and scheduled check-ins add evidence about configuration drift, failures and usage without treating a missing observation as a healthy state.
+
+Trials belong in a mirror outside the active checkout. Keeping candidates separate supports comparison, retention and pruning while preserving the starting revision. The output of a trial is a body of evidence for a decision, not permission to ship. Approval and dispatch check the applicable policy again because source, cost or authority may have changed since the trial began.
+
+Decision memory connects the loop. The attempted alternative, measured result, verdict and reason become part of the next briefing. A new release can be evaluated in light of a previous rejected change rather than forcing each coding agent to rediscover the same constraints. Repeated tasks can become proposed skills or scheduled checks through that same review process.
+
+The technical challenge is preserving meaning across interfaces: source evidence becomes a component state, a component becomes a relevant trial, a trial becomes an approved change, and the receipt records the exact decision basis. The public policy example demonstrates one of these boundaries without requiring a connected provider or delivery service.
