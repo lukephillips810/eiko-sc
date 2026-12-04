@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DEFAULT_POLICY,evaluatePolicy,usageFromReceipts} from './policy.ts';
+const policy={id:'fixture-policy',version:1,mode:'scoped',categories:['docs'],limits:{changesPerDay:2,spendPerWeekUsd:10},setBy:'fixture-owner',setAt:'2026-01-01T00:00:00Z'};
+const change={category:'docs',trialPassed:true,sourceCurrent:true,maxCostUsd:2};
+const usage={changesToday:0,spendThisWeekUsd:8,complete:true};
+test('allows exact cost boundary and rejects default review-first policy',()=>{assert.equal(evaluatePolicy(policy,change,usage).allowed,true);assert.equal(evaluatePolicy(DEFAULT_POLICY,change,usage).allowed,false);});
+test('denies stale source, failed trial, unknown cost and excluded category',()=>{for(const patch of [{sourceCurrent:false},{trialPassed:false},{maxCostUsd:null},{maxCostUsd:Infinity},{maxCostUsd:-1},{category:'other'}])assert.equal(evaluatePolicy(policy,{...change,...patch},usage).allowed,false);});
+test('denies incomplete usage and exhausted budgets',()=>{for(const patch of [{complete:false},{changesToday:2},{spendThisWeekUsd:9},{changesToday:-1}])assert.equal(evaluatePolicy(policy,change,{...usage,...patch}).allowed,false);assert.equal(evaluatePolicy({...policy,version:0},change,usage).allowed,false);});
+test('deduplicates dispatches and excludes simulations and undispatched attempts',()=>{const r={id:'fixture-1',at:'2026-01-08T01:00:00Z',simulated:false,dispatched:true,costUsd:2};assert.deepEqual(usageFromReceipts([r,r,{...r,id:'fixture-2',simulated:true},{...r,id:'fixture-3',dispatched:false}], '2026-01-08T12:00:00Z'),{changesToday:1,spendThisWeekUsd:2,complete:true});});
+test('unknown cost and future receipt fail completeness; older cost is excluded',()=>{const r={id:'fixture-1',at:'2026-01-08T01:00:00Z',simulated:false,dispatched:true};assert.equal(usageFromReceipts([r],'2026-01-08T12:00:00Z').complete,false);assert.equal(usageFromReceipts([{...r,costUsd:1}],'2026-01-07T12:00:00Z').complete,false);assert.deepEqual(usageFromReceipts([{...r,at:'2025-12-01T00:00:00Z',costUsd:9}],'2026-01-08T12:00:00Z'),{changesToday:0,spendThisWeekUsd:0,complete:true});});

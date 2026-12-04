@@ -26,6 +26,10 @@ Eiko sits between coding harnesses and GitHub. It manages the surrounding projec
 
 **Stack:** React and Vite frontend, Vercel hosting, Supabase authentication and Postgres with row-level security, MCP/OAuth integration, and a Claude Sonnet-backed assistant. Related platform services use TypeScript; frontend and backend source areas are distinct.
 
+## Code example
+
+[Policy and usage evaluator](examples/README.md) demonstrates trial and freshness gates, bounded policy decisions and receipt-derived usage. The example includes synthetic tests and runs locally without credentials or external services. The full application remains private.
+
 ## Current scope
 
 The project spans ecosystem scanning, release discovery, candidate trials, approval policy, decision memory and scheduled health/usage check-ins. The scanner and policy evaluator provide concrete foundations: evidence-backed component states, versioned permissions and receipt-derived usage. End-to-end provider and upgrade integrations are still being completed. The screenshot uses demo data.
