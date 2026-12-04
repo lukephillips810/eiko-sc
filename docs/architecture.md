@@ -4,7 +4,7 @@
 
 A useful maintenance recommendation must identify the affected project revision, the operation that depends on a component, the owner's constraints and the evidence behind the proposal. Eiko's ecosystem map is the visual view of that model, rather than an independent inventory with its own truth.
 
-The inspected scanner groups components into build tools, services, context and agents. Each part has an identity, kind, status, source evidence and optional version. Status distinguishes `in-source`, `configured`, `present`, `detected` and `connected`. Finding a package name must not silently promote it to a live integration.
+The scanner groups components into build tools, services, context and agents. Each part has an identity, kind, status, source evidence and optional version. Status distinguishes `in-source`, `configured`, `present`, `detected` and `connected`. Finding a package name must not silently promote it to a live integration.
 
 | Record | Important relationships | Why it exists |
 |---|---|---|
@@ -53,9 +53,8 @@ MCP/OAuth provides a common project briefing to supported coding harnesses. Impo
 
 The trial architecture runs candidate branches in an Eiko-owned mirror outside the user's active repository. This isolates speculative changes and makes pruning possible without altering the developer's working tree. Approval chooses a concrete result for GitHub, not a vague request for an agent to improve the project.
 
-The public React/Vite site, dashboard workspaces and platform backend have separate source areas. This showcase does not imply that one frontend directory contains every backend subsystem.
+The React/Vite interface and TypeScript platform services have separate responsibilities: the interface presents the project model, while platform services manage shared context and integrations.
 
-Reviewed landmarks: scanner `types.ts`, policy `evaluate.ts`, local project documentation and the confirmed portfolio technical description. These are explanatory source references; application files are not redistributed.
 
 ## Compact workflow reference
 

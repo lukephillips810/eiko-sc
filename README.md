@@ -1,8 +1,8 @@
 # Eiko | An engineering layer for agent ecosystems
 
-**Keeping an AI-built product working requires knowing what it depends on, which changes matter, and why a proposed upgrade is worth shipping.** Eiko connects those questions through a revisioned ecosystem map, isolated trials and decision memory.
+I founded Eiko to make AI-built software easier to understand and maintain. It connects a project's dependencies, services, context and agents to relevant changes, isolated trials and a record of why each decision was made.
 
-Founded and built by **Luke Phillips**. [Product website](https://www.tryeiko.com) · [Portfolio walkthrough](https://lukekphillips.com/#eiko-walkthrough) · [Architecture](docs/architecture.md) · [Engineering decisions](docs/engineering.md)
+[Product website](https://www.tryeiko.com) · [Portfolio walkthrough](https://lukekphillips.com/#eiko-walkthrough) · [Architecture](docs/architecture.md) · [Engineering decisions](docs/engineering.md)
 
 ![Eiko ecosystem map grouping a project's build tools, services, context and agents](media/ecosystem-map.webp)
 
@@ -26,8 +26,8 @@ Eiko sits between coding harnesses and GitHub. It manages the surrounding projec
 
 **Stack:** React and Vite frontend, Vercel hosting, Supabase authentication and Postgres with row-level security, MCP/OAuth integration, and a Claude Sonnet-backed assistant. Related platform services use TypeScript; frontend and backend source areas are distinct.
 
-## Scope and status
+## Current scope
 
-The architecture covers ecosystem scanning, release discovery, isolated candidate trials, scoped approval, decision memory and scheduled health/usage check-ins. Local scanner and policy code were inspected for this case study. End-to-end provider and upgrade workflows were not rerun; the diagram describes the product architecture and the screenshot shows its demo state.
+The project spans ecosystem scanning, release discovery, candidate trials, approval policy, decision memory and scheduled health/usage check-ins. The scanner and policy evaluator provide concrete foundations: evidence-backed component states, versioned permissions and receipt-derived usage. End-to-end provider and upgrade integrations are still being completed. The screenshot uses demo data.
 
-Only documentation and reviewed media are published. Application repositories, credentials, provider configuration, customer data and trial logs remain private. See [publication notes](docs/publication.md).
+I designed Eiko to support existing coding harnesses through shared project context rather than require a new editor. [Credits and references](docs/credits.md).
