@@ -33,7 +33,21 @@ sequenceDiagram
   Owner-->>Trial: Retain approved winner
 ```
 
-## Integration boundaries
+## Worked change: a relevant dependency release
+
+An announcement alone is not an upgrade proposal. Eiko first resolves the canonical release and matches it to a component and operation in the current project model. The candidate carries that context into an isolated mirror, where alternative branches can be checked against the same starting revision. Comparison retains the checks, result and measured cost that justify a recommendation.
+
+The decision boundary then combines evidence with authority. An owner can review the concrete candidate; a saved policy can act only within its categories, limits and evidence requirements. The resulting receipt preserves the decision basis and the policy version. Losing branches can be pruned while the attempted alternatives and reasons remain in decision memory. This makes the next agent's briefing more useful than a list of previous commits.
+
+| Stage | Durable identity | Operational concern |
+|---|---|---|
+| Discovery | Canonical release and affected operation | Multiple announcements must not duplicate a proposal |
+| Trial | Source revision, branch and candidate | Alternatives need a comparable starting point |
+| Comparison | Checks, result and actual usage | Missing cost cannot become zero cost |
+| Decision | Owner verdict or saved policy version | A recommendation does not grant shipping authority |
+| Receipt | Dispatch identifier and decision basis | Deduplicate usage while counting failed dispatched work |
+
+## Harness and repository integration
 
 MCP/OAuth provides a common project briefing to supported coding harnesses. Imported provider setup helps reveal overlap and drift. Scheduled check-ins contribute versions, errors, failing runs, configuration and usage observations. Those observations feed health and optimization views; a missing observation must not become an invented healthy result.
 
@@ -42,3 +56,18 @@ The trial architecture runs candidate branches in an Eiko-owned mirror outside t
 The public React/Vite site, dashboard workspaces and platform backend have separate source areas. This showcase does not imply that one frontend directory contains every backend subsystem.
 
 Reviewed landmarks: scanner `types.ts`, policy `evaluate.ts`, local project documentation and the confirmed portfolio technical description. These are explanatory source references; application files are not redistributed.
+
+## Compact workflow reference
+
+```mermaid
+flowchart LR
+  P[Project and harness setup] --> S[Revisioned ecosystem model]
+  N[Deduplicated release news] --> M[Match to used operations and goals]
+  S --> M
+  M --> T[Isolated branch trials]
+  T --> E[Evidence and cost comparison]
+  E --> A[Owner or scoped policy decision]
+  A --> G[Approved GitHub change]
+  A --> D[Decision memory and receipt]
+  D --> S
+```

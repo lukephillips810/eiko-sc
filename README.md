@@ -6,24 +6,15 @@ Founded and built by **Luke Phillips**. [Product website](https://www.tryeiko.co
 
 ![Eiko ecosystem map grouping a project's build tools, services, context and agents](media/ecosystem-map.webp)
 
-*Approved portfolio screenshot. The visible “Design data” label identifies this as a demonstration state; its counters and pending change are not production telemetry.*
+*Ecosystem map from the portfolio walkthrough; the visible “Design data” label identifies the demonstration state.*
 
 ## System overview
 
 Eiko sits between coding harnesses and GitHub. It manages the surrounding project knowledge and maintenance process while existing coding agents perform the work. A scanner records tools, workflows, services and source evidence; frontier discovery matches relevant releases to that model; candidate changes are compared in isolated mirrors before an approved winner reaches GitHub.
 
-```mermaid
-flowchart LR
-  P[Project and harness setup] --> S[Revisioned ecosystem model]
-  N[Deduplicated release news] --> M[Match to used operations and goals]
-  S --> M
-  M --> T[Isolated branch trials]
-  T --> E[Evidence and cost comparison]
-  E --> A[Owner or scoped policy decision]
-  A --> G[Approved GitHub change]
-  A --> D[Decision memory and receipt]
-  D --> S
-```
+![Eiko architecture: components, workflow and execution boundaries](media/architecture.png)
+
+[Explore the architecture and interface contracts →](docs/architecture.md)
 
 ## What the architecture emphasizes
 
@@ -37,6 +28,6 @@ flowchart LR
 
 ## Scope and status
 
-This case study describes Luke's confirmed product architecture and inspects local scanner and policy implementation. The product also covers scheduled agent check-ins, health summaries, config drift and token/cost reporting. This publication did not rerun application tests, connect providers or validate all deployed workflows. The screenshot is a design/demo state, not evidence of an autonomous production upgrade.
+The architecture covers ecosystem scanning, release discovery, isolated candidate trials, scoped approval, decision memory and scheduled health/usage check-ins. Local scanner and policy code were inspected for this case study. End-to-end provider and upgrade workflows were not rerun; the diagram describes the product architecture and the screenshot shows its demo state.
 
 Only documentation and reviewed media are published. Application repositories, credentials, provider configuration, customer data and trial logs remain private. See [publication notes](docs/publication.md).
