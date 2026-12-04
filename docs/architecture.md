@@ -55,7 +55,6 @@ The trial architecture runs candidate branches in an Eiko-owned mirror outside t
 
 The React/Vite interface and TypeScript platform services have separate responsibilities: the interface presents the project model, while platform services manage shared context and integrations.
 
-
 ## Compact workflow reference
 
 ```mermaid

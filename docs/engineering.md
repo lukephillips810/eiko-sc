@@ -20,4 +20,4 @@ Storing the attempted alternative, result, verdict and reason helps later agents
 
 ## Integration acceptance
 
-The acceptance path follows one project revision through a relevant release, bounded trial, comparison, approval, shipped change and receipt. Stale source, incomplete cost evidence and revoked authority must stop that path. I use this end-to-end contract to connect the scanner, policy and frontier systems as the integrations develop.
+The acceptance path follows one project revision through a relevant release, bounded trial, comparison, approval, shipped change and receipt. Stale source, incomplete cost evidence and revoked authority must stop that path. This end-to-end contract connects the scanner, policy and frontier systems as the integrations develop.

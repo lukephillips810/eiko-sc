@@ -1,6 +1,6 @@
 # Eiko | An engineering layer for agent ecosystems
 
-I founded Eiko to make AI-built software easier to understand and maintain. It connects a project's dependencies, services, context and agents to relevant changes, isolated trials and a record of why each decision was made.
+Eiko is an engineering layer that makes AI-built software easier to understand and maintain. It connects a project's dependencies, services, context and agents to relevant changes, isolated trials and a record of why each decision was made.
 
 [Product website](https://www.tryeiko.com) · [Portfolio walkthrough](https://lukekphillips.com/#eiko-walkthrough) · [Architecture](docs/architecture.md) · [Engineering decisions](docs/engineering.md)
 
@@ -30,4 +30,4 @@ Eiko sits between coding harnesses and GitHub. It manages the surrounding projec
 
 The project spans ecosystem scanning, release discovery, candidate trials, approval policy, decision memory and scheduled health/usage check-ins. The scanner and policy evaluator provide concrete foundations: evidence-backed component states, versioned permissions and receipt-derived usage. End-to-end provider and upgrade integrations are still being completed. The screenshot uses demo data.
 
-I designed Eiko to support existing coding harnesses through shared project context rather than require a new editor. [Credits and references](docs/credits.md).
+Eiko supports existing coding harnesses through shared project context rather than requiring a new editor. [Credits and references](docs/credits.md).
