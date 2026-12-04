@@ -6,15 +6,15 @@ The walkthrough and design-data views show project mapping, trial comparison, re
 
 ## Product walkthrough
 
-[![Product walkthrough poster](../media/walkthrough-poster.webp)](../media/eiko-walkthrough.mp4)
+[![Product walkthrough poster](../media/walkthrough-poster.webp)](../media/eiko-walkthrough.mp4?raw=true)
 
-[Watch the MP4](../media/eiko-walkthrough.mp4) · [Direct video file](../media/eiko-walkthrough.mp4?raw=true)
+[Watch the MP4](../media/eiko-walkthrough.mp4?raw=true)
 
 ## Brand film
 
-[![Brand film poster](../media/film-poster.webp)](../media/eiko-film.mp4)
+[![Brand film poster](../media/film-poster.webp)](../media/eiko-film.mp4?raw=true)
 
-[Watch the MP4](../media/eiko-film.mp4) · [Direct video file](../media/eiko-film.mp4?raw=true)
+[Watch the MP4](../media/eiko-film.mp4?raw=true)
 
 ## Homepage
 
