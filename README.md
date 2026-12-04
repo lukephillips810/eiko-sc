@@ -32,9 +32,46 @@ Eiko sits between coding harnesses and GitHub. It manages the surrounding projec
 
 **Stack:** React and Vite frontend, Vercel hosting, Supabase authentication and Postgres with row-level security, MCP/OAuth integration, and a Claude Sonnet-backed assistant. Related platform services use TypeScript; frontend and backend source areas are distinct.
 
-## Code example
+## Explore the implementation
 
-[Policy and usage evaluator](examples/README.md) demonstrates trial and freshness gates, bounded policy decisions and receipt-derived usage. The example includes synthetic tests and runs locally without credentials or external services. The full application remains private.
+[Runnable maintenance core and code map](engineering/README.md) · [Compact policy example](examples/README.md)
+
+| Area | Read first | Engineering significance |
+| --- | --- | --- |
+| Project understanding | [Scanner](engineering/src/lib/scanner/scan.ts) | Turns manifests, configuration paths and agent context into a bounded evidence map. |
+| Data minimization | [Sanitizer](engineering/src/lib/import/sanitize.ts) | Reduces raw metadata before it becomes shareable context. |
+| Trial isolation | [Island controller](engineering/src/lib/frontier/island.ts) | Prevents cancelled or superseded work from publishing stale results. |
+| Policy and approval | [Policy evaluator](engineering/src/lib/policy/evaluate.ts) | Checks source freshness, passing trials, patch scope and current usage. |
+| Learning from decisions | [Memory](engineering/src/lib/frontier/memory.ts) | Preserves why a change was rejected, tried, adopted or pruned. |
+| Delivery boundary | [Delivery contract](engineering/src/lib/frontier/delivery.ts) | Exact candidate approval, target recheck and deployment-specific evidence. |
+
+```sh
+cd engineering
+npm install
+npm test
+npm run typecheck
+```
+
+## From a project map to a justified change
+
+The map is the starting point. A useful maintenance system must connect a discovered release to the particular workflow it could improve, prepare a change against a known revision, and retain the evidence needed to accept or reject it. Eiko models those steps separately so a recommendation cannot silently become an approved update.
+
+A draft can have several revisions and trial attempts. Editing invalidates earlier results for approval; cancellation prevents a late response from replacing a newer result. Failed attempts remain useful history. If a release is dismissed or deferred, decision memory can suppress that exact release or an explicitly linked revisit without suppressing every future version of the package.
+
+The published modules expose these mechanics directly. The complete local test path uses synthetic metadata and a stub delivery provider, making the contracts runnable without connecting an account or deploying anything.
+
+![Eiko trial inspector](media/03-trial-inspector.webp)
+
+*The trial inspector brings the proposed revision and its checks into one review surface.*
+
+![Eiko before-and-after comparison](media/04-before-after-comparison.webp)
+
+*Comparison views make a proposed change easier to inspect before approval.*
+
+[![Eiko product walkthrough](media/walkthrough-poster.webp)](media/eiko-walkthrough.mp4?raw=true)
+
+[Watch the product walkthrough](media/eiko-walkthrough.mp4?raw=true)
+
 
 ## Current scope
 
